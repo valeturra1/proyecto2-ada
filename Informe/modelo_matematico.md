@@ -105,7 +105,7 @@ Del modelo al problema: R1 y la integralidad permiten repartir las personas de c
 
 En consecuencia, ninguna solución original se excluye y ninguna solución inválida se incorpora. Como ambas representaciones conservan el valor objetivo, sus óptimos coinciden. Para una entrada válida, conservar a todas las personas en su opinión siempre es factible y tiene costo y movimientos cero. Los dominios son acotados, por lo que existe una solución óptima.
 
-La formulación matemática admite parámetros reales. En un computador se ingresan representaciones decimales finitas y el solver usa tolerancias numéricas: no se debe prometer exactitud aritmética ilimitada para magnitudes arbitrarias. Las pruebas de referencia usan fracciones y recalculan costos y polarización de manera independiente. Una ejecución interrumpida con una solución factible no demuestra optimalidad; debe comprobarse el estado final del solver.
+La formulación matemática admite parámetros reales. En un computador se ingresan representaciones decimales finitas y el solver usa tolerancias numéricas: no se debe prometer exactitud aritmética ilimitada para magnitudes arbitrarias. Una ejecución interrumpida con una solución factible no demuestra optimalidad; debe comprobarse el estado final del solver.
 
 ### 2.10. Aplicación al ejemplo de la sección 2.4
 
@@ -123,7 +123,7 @@ También puede justificarse el óptimo sin depender de esa certificación. Las d
 
 Solo queda una mayoría en la opinión 1. El consenso en 1 cuesta 4·1.2 + 4·4.8 = 24. Para una polarización de 0.25, la distribución tendría que ser (19,1,0,0,0). Si la persona que termina en 2 proviene de 1, 2 o 4, el costo total es respectivamente 27.2, 22.8 o 21.6. Todos superan 20. Por tanto, no existe una polarización inferior a 0.5 y la salida C es óptima.
 
-### 2.11. Correspondencia con el código y alcance de esta entrega
+### 2.11. Correspondencia con el código
 
 | Notación | Nombre en Proyecto.mzn |
 | --- | --- |
@@ -134,7 +134,6 @@ Solo queda una mayoría en la opinión 1. El consenso en 1 cuesta 4·1.2 + 4·4.
 | A[i,j] | costo_escalado[i,j] |
 | P | polarizacion |
 
-Esta entrega desarrolla las secciones 1 y 2 asignadas a la persona 1 y añade una implementación ejecutable de referencia para validar el modelo. Atiende el criterio de formulación de 24 puntos: parámetros, variables, restricciones, función objetivo e identificación del tipo de programación. No constituye el informe completo ni cubre por sí sola los 100 puntos del proyecto. Las secciones 3 a 8, los árboles de Branch and Bound, el análisis experimental completo, las cinco instancias de reto, la GUI, el video y la sustentación deben integrarse mediante los responsables acordados.
 
 ### Referencias
 

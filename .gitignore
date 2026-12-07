@@ -1,7 +1,4 @@
-__pycache__/
-*.pyc
 *.fzn
 *.ozn
 *.paths
-.venv/
 tmp/
