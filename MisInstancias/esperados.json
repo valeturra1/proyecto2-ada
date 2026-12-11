@@ -1,0 +1,7 @@
+{
+  "01_presupuesto_cero": {"polarizacion": 2.0, "x": [2, 0, 0, 2]},
+  "02_movimientos_ponderados": {"polarizacion": 1.0, "x": [2, 0, 0, 0, 0, 0, 1, 0, 1]},
+  "03_destino_vacio": {"polarizacion": 0.5, "x": [2, 0, 0, 0, 0, 0, 0, 1, 0]},
+  "04_mediana_desordenada": {"polarizacion": 2.5, "x": [1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1]},
+  "05_costo_asimetrico": {"polarizacion": 0.0, "x": [36, 0, 0, 0, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+}
