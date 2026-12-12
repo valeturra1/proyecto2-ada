@@ -8,6 +8,18 @@ MiniZinc con HiGHS como solver principal. Las pruebas usaron MiniZinc 2.11.0 y H
 
 ## Ejecución
 
+### Interfaz gráfica
+
+Con Python 3.10 o posterior, Tkinter y MiniZinc con HiGHS, ejecuta desde la raíz del repositorio:
+
+```sh
+python -m ProyectoGUIFuentes.interfaz
+```
+
+La ventana abre el ejemplo del enunciado. Puedes editar todos sus campos o usar **Abrir archivo…** para cargar una instancia `.mpl` o `.dzn`. **Resolver** valida la entrada, genera `DatosProyecto/DatosProyecto.dzn`, ejecuta `Proyecto.mzn` y muestra la distribución, los traslados y las restricciones verificadas. Consulta [Readme.txt](Readme.txt) para instalar los requisitos y usar una ruta personalizada de MiniZinc.
+
+### Línea de comandos
+
 Desde la raíz del repositorio:
 
 ```sh

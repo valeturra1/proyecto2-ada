@@ -2,3 +2,12 @@
 *.ozn
 *.paths
 tmp/
+__pycache__/
+/DatosProyecto/DatosProyecto.dzn
+
+# Copias locales de MiniZinc
+/MiniZinc/
+/MiniZinc-*/
+/minizinc.exe
+/MiniZinc*-windows*.exe
+/MiniZinc*-windows*.zip
