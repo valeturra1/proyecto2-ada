@@ -1,4 +1,3 @@
-% Parámetros de entrada
 int: n;
 int: m;
 set of int: Opiniones = 1..m;
@@ -9,7 +8,6 @@ array[Opiniones, Opiniones] of float: c;
 float: ct;
 int: maxM;
 
-% Validación de parámetros
 constraint assert(n > 0, "n debe ser positivo");
 constraint assert(m > 0, "m debe ser positivo");
 constraint assert(forall(i in Opiniones)(p[i] >= 0 /\ p[i] <= n), "p fuera de rango");
@@ -33,12 +31,9 @@ array[Opiniones, Opiniones] of float: costo_escalado =
 % Variables de decisión y variables auxiliares
 % x[i,i] cuenta a las personas que conservan su opinión.
 array[Opiniones, Opiniones] of var 0..n: x;
-% La auxiliar poblacion_final resume las columnas de x.
 array[Opiniones] of var 0..n: poblacion_final;
-% La decisión binaria mediana_elegida identifica una opinión.
 array[Opiniones] of var 0..1: mediana_elegida;
 
-% Variables auxiliares
 array[Opiniones, Opiniones] of var 0.0..int2float(n): poblacion_seleccionada;
 var 0.0..int2float(n): polarizacion;
 
@@ -86,12 +81,12 @@ constraint polarizacion = sum(j,k in Opiniones)(
 
 solve minimize polarizacion;
 
-% Salida del modelo
 output let {
+    array[Opiniones] of int: poblacion_por_opinion = fix(poblacion_final),
     int: indice_mediana = fix(sum(k in Opiniones)(k * mediana_elegida[k])),
     % Frecuencia acumulada por valor, incluso si los índices no están ordenados.
     array[Opiniones] of int: acumulada = [
-        sum(j in Opiniones where v[j] <= v[k])(fix(poblacion_final[j]))
+        sum(j in Opiniones where v[j] <= v[k])(poblacion_por_opinion[j])
         | k in Opiniones
     ],
     int: posicion_inferior = n div 2 + n mod 2,
@@ -100,7 +95,7 @@ output let {
     float: valor_superior = min([v[k] | k in Opiniones where acumulada[k] >= posicion_superior])
 } in [
     "{\"x\":", show(array1d(x)),
-    ",\"poblacion_final\":", show(poblacion_final),
+    ",\"poblacion_final\":", show(poblacion_por_opinion),
     ",\"opinion_mediana\":", show(indice_mediana),
     ",\"polarizacion\":", show(polarizacion),
     ",\"costo\":", show(sum(i,j in Opiniones)(costo_escalado[i,j] * x[i,j]) / int2float(n)),
