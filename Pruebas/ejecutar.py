@@ -223,10 +223,14 @@ def main():
                     (evidencia / f"{nombre}.stderr").write_text(stderr, encoding="utf-8")
                     fila.update(estado_minizinc=estado, minizinc_ms=round(1000 * tiempo, 3),
                                 detalle=detalle)
+                    if not soluciones:
+                        fila["estado_minizinc"] = "INCONCLUSA"
+                        raise ValueError(
+                            f"Ejecución inconclusa: MiniZinc terminó con estado {estado} "
+                            "sin producir soluciones"
+                        )
                     if estado in {"ERROR", "UNSATISFIABLE", "UNBOUNDED", "UNSAT_OR_UNBOUNDED"}:
                         raise ValueError(f"Estado inesperado: {estado}. {detalle}".strip())
-                    if estado in {"OPTIMAL_SOLUTION", "SATISFIED", "ALL_SOLUTIONS"} and not soluciones:
-                        raise ValueError(f"{estado} sin solución JSON")
                     if soluciones:
                         for solucion in soluciones:
                             validada = verificar(datos, solucion)
