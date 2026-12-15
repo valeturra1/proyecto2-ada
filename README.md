@@ -16,7 +16,7 @@ En Linux, si Tkinter no está instalado, se puede instalar con `python3-tk` en s
 - `ProyectoGUIFuentes/interfaz.py`: ventana principal de la aplicación.
 - `ProyectoGUIFuentes/datos.py`: lectura, validación y conversión de entradas `.mpl` y `.dzn`; ejecución de MiniZinc.
 - `ProyectoGUIFuentes/resultados.py`: visualización de la distribución, los traslados y las restricciones.
-- `DatosProyecto/`: ejemplo del enunciado y archivo `.dzn` generado por la interfaz.
+- `DatosProyecto/`: ejemplo del enunciado, las 31 instancias del banco del profesor en `pruebas_dzn/dzn/` y el archivo `.dzn` generado por la interfaz.
 - `MisInstancias/`: cinco instancias diseñadas por el equipo, en formato `.mpl` y `.dzn`, y sus resultados esperados.
 - `Pruebas/ejecutar.py`: ejecuta la batería de pruebas y guarda sus resultados.
 - `Pruebas/verificar.py`: comprueba de forma independiente que una solución respete las restricciones.
@@ -68,12 +68,12 @@ Agrega `--statistics` para mostrar estadísticas de compilación y resolución. 
 
 `Pruebas/ejecutar.py` ejecuta las cinco instancias del equipo, el ejemplo del enunciado y las instancias del banco oficial que se incluyan en un archivo ZIP. Para cada instancia, calcula una referencia independiente cuando el tamaño lo permite, ejecuta MiniZinc y verifica las soluciones.
 
-El banco incluido con el proyecto está en `docs/pruebas_dzn/dzn/`. Para preparar el ZIP en Windows, abre PowerShell en la raíz del repositorio y ejecuta:
+El banco incluido con el proyecto está en `DatosProyecto/pruebas_dzn/dzn/`. Para preparar el ZIP en Windows, abre PowerShell en la raíz del repositorio y ejecuta:
 
 ```powershell
 $carpetaTemporal = Join-Path $env:TEMP "minpol-pruebas"
 New-Item -ItemType Directory -Force -Path (Join-Path $carpetaTemporal "dzn") | Out-Null
-Copy-Item "..\docs\pruebas_dzn\dzn\*.dzn" (Join-Path $carpetaTemporal "dzn")
+Copy-Item ".\DatosProyecto\pruebas_dzn\dzn\*.dzn" (Join-Path $carpetaTemporal "dzn")
 Compress-Archive -Path (Join-Path $carpetaTemporal "dzn") -DestinationPath "..\pruebas_dzn.zip" -Force
 ```
 

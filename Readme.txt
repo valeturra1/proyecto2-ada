@@ -11,6 +11,7 @@ CONTENIDO DE LA ENTREGA
 - DatosProyecto/ejemplo_enunciado.mpl: ejemplo de entrada en el formato del
   enunciado.
 - DatosProyecto/ejemplo_enunciado.dzn: el mismo ejemplo en formato MiniZinc.
+- DatosProyecto/pruebas_dzn/dzn/: las 31 instancias del banco del profesor.
 - DatosProyecto/DatosProyecto.dzn: archivo de datos generado o actualizado
   por la interfaz cuando se pulsa Resolver.
 - MisInstancias/01_presupuesto_cero.mpl y .dzn: caso con presupuesto cero.
@@ -93,11 +94,11 @@ enunciado y los archivos .dzn de un banco oficial proporcionado aparte en un
 ZIP. El ZIP debe contener las entradas con rutas como dzn/MinPol1.dzn.
 
 Desde PowerShell, en la raíz del repositorio, prepara el ZIP a partir de la
-carpeta docs/pruebas_dzn/dzn que acompaña el proyecto:
+carpeta DatosProyecto/pruebas_dzn/dzn que acompaña el proyecto:
 
    $carpetaTemporal = Join-Path $env:TEMP "minpol-pruebas"
    New-Item -ItemType Directory -Force -Path (Join-Path $carpetaTemporal "dzn") | Out-Null
-   Copy-Item "..\docs\pruebas_dzn\dzn\*.dzn" (Join-Path $carpetaTemporal "dzn")
+   Copy-Item ".\DatosProyecto\pruebas_dzn\dzn\*.dzn" (Join-Path $carpetaTemporal "dzn")
    Compress-Archive -Path (Join-Path $carpetaTemporal "dzn") -DestinationPath "..\pruebas_dzn.zip" -Force
 
 Luego ejecuta la batería automática:
