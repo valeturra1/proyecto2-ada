@@ -1,0 +1,81 @@
+{
+  "01_presupuesto_cero": {
+    "x": [
+      2,
+      0,
+      0,
+      2
+    ],
+    "polarizacion": 2.0
+  },
+  "02_movimientos_ponderados": {
+    "x": [
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    "polarizacion": 1.0
+  },
+  "03_destino_vacio": {
+    "x": [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "polarizacion": 0.5
+  },
+  "04_mediana_desordenada": {
+    "x": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "polarizacion": 2.5
+  },
+  "05_costo_asimetrico": {
+    "x": [
+      36,
+      0,
+      0,
+      0,
+      24,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "polarizacion": 0.0
+  }
+}
