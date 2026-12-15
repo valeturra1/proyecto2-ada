@@ -19,17 +19,12 @@ constraint assert(forall(i in Opiniones)(c[i,i] = 0.0), "La diagonal de c debe s
 constraint assert(ct >= 0.0, "ct debe ser no negativo");
 constraint assert(maxM > 0, "maxM debe ser positivo");
 
-% Cálculo de costos escalados
-% Multiplicar por n evita dividir por n en los coeficientes. Se escala también el presupuesto.
-% Si el destino estaba vacío al inicio, se suma el costo extra por persona.
 array[Opiniones, Opiniones] of float: costo_escalado =
     array2d(Opiniones, Opiniones, [
         c[i,j] * (n + p[i]) + (if p[j] = 0 then n * ce[j] else 0.0 endif)
         | i,j in Opiniones
     ]);
 
-% Variables de decisión y variables auxiliares
-% x[i,i] cuenta a las personas que conservan su opinión.
 array[Opiniones, Opiniones] of var 0..n: x;
 array[Opiniones] of var 0..n: poblacion_final;
 array[Opiniones] of var 0..1: mediana_elegida;
@@ -37,23 +32,15 @@ array[Opiniones] of var 0..1: mediana_elegida;
 array[Opiniones, Opiniones] of var 0.0..int2float(n): poblacion_seleccionada;
 var 0.0..int2float(n): polarizacion;
 
-% Restricciones de distribución y conservación de población
-% Cada fila reparte la población inicial del origen. Cada columna suma la población final del destino.
 constraint forall(i in Opiniones)(sum(j in Opiniones)(x[i,j]) = p[i]);
 constraint forall(i,j in Opiniones)(x[i,j] <= p[i]);
 constraint forall(j in Opiniones)(poblacion_final[j] = sum(i in Opiniones)(x[i,j]));
 constraint sum(poblacion_final) = n;
 
-% Restricción presupuestal
 constraint sum(i,j in Opiniones)(costo_escalado[i,j] * x[i,j]) <= n * ct;
 
-% Restricción de movimientos
-% Cada traslado cuenta una persona y consume abs(j-i) movimientos ponderados.
 constraint sum(i,j in Opiniones)(abs(j-i) * x[i,j]) <= maxM;
 
-% Selección de la mediana
-% Para n par, cualquier valor entre las dos posiciones centrales da la misma suma
-% de distancias absolutas, incluido su promedio. Para n impar, se elige el valor central.
 constraint sum(mediana_elegida) = 1;
 
 constraint forall(k in Opiniones)(
@@ -65,16 +52,12 @@ constraint forall(k in Opiniones)(
     <= n div 2 + n * (1 - mediana_elegida[k])
 );
 
-% Linealización mediante Big M
-% n acota cada población final. La auxiliar vale esa población para la mediana
-% elegida y cero para las demás, evitando un producto entre variables.
 constraint forall(j,k in Opiniones)(
     poblacion_seleccionada[j,k] <= poblacion_final[j] /\
     poblacion_seleccionada[j,k] <= n * mediana_elegida[k] /\
     poblacion_seleccionada[j,k] >= poblacion_final[j] - n * (1 - mediana_elegida[k])
 );
 
-% Función objetivo
 constraint polarizacion = sum(j,k in Opiniones)(
     abs(v[j] - v[k]) * poblacion_seleccionada[j,k]
 );
@@ -84,7 +67,7 @@ solve minimize polarizacion;
 output let {
     array[Opiniones] of int: poblacion_por_opinion = fix(poblacion_final),
     int: indice_mediana = fix(sum(k in Opiniones)(k * mediana_elegida[k])),
-    % Frecuencia acumulada por valor, incluso si los índices no están ordenados.
+   
     array[Opiniones] of int: acumulada = [
         sum(j in Opiniones where v[j] <= v[k])(poblacion_por_opinion[j])
         | k in Opiniones
