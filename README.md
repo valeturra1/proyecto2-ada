@@ -2,6 +2,10 @@
 
 `Proyecto.mzn` distribuye una población entre opiniones para minimizar la polarización, respetando un presupuesto y un límite de movimientos.
 
+## Informe
+
+El [informe del proyecto](Informe.pdf) está en la raíz del repositorio. Incluye el modelo formal y su justificación, los detalles de implementación, el análisis de Branch and Bound, las pruebas y sus resultados, la interfaz gráfica y las conclusiones. En la sección 7 están los enlaces al video y al código fuente.
+
 ## Requisitos
 
 - Python 3.10 o posterior con Tkinter.
@@ -12,6 +16,7 @@ En Linux, si Tkinter no está instalado, se puede instalar con `python3-tk` en s
 
 ## Carpetas y archivos principales
 
+- `Informe.pdf`: informe del proyecto con el modelo, los análisis, los resultados y el enlace al video.
 - `Proyecto.mzn`: modelo de optimización que resuelve el problema.
 - `ProyectoGUIFuentes/interfaz.py`: ventana principal de la aplicación.
 - `ProyectoGUIFuentes/datos.py`: lectura, validación y conversión de entradas `.mpl` y `.dzn`; ejecución de MiniZinc.

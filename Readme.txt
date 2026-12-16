@@ -2,6 +2,10 @@ MINPOL | PROYECTO DE ANÁLISIS DE ALGORITMOS II
 
 CONTENIDO DE LA ENTREGA
 
+- Informe.pdf: informe del proyecto con el modelo formal y su justificación,
+  los detalles de implementación, el análisis de Branch and Bound, las pruebas,
+  el análisis de resultados, la interfaz gráfica y las conclusiones. La sección
+  7 incluye los enlaces al video y al código fuente.
 - Proyecto.mzn: modelo de optimización de la polarización.
 - ProyectoGUIFuentes/interfaz.py: ventana principal y controles de la aplicación.
 - ProyectoGUIFuentes/datos.py: lectura y validación de instancias .mpl y .dzn,
